@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ramanathan • Portfolio</title>
+
+  <!-- Bootstrap + icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#071018;
+      --panel:#07131b;
+      --neon:#00f36a;
+      --muted:#9aa7b2;
+      --glass: rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(0,243,106,0.03), transparent 6%),
+                  radial-gradient(900px 400px at 90% 70%, rgba(0,243,106,0.02), transparent 6%),
+                  var(--bg);
+      color:#e6f0f3;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    .stars{position:fixed; inset:0; z-index:0; pointer-events:none;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.06) 50%, transparent 51%),
+        radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,0.04) 50%, transparent 51%),
+        radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.03) 50%, transparent 51%),
+        radial-gradient(1px 1px at 85% 50%, rgba(255,255,255,0.02) 50%, transparent 51%); opacity:0.7;
+    }
+
+    .nav-glass{
+      position:sticky; 
+      top:18px; 
+      width:calc(100% - 2rem); 
+      margin:0 1rem; 
+      display:flex; 
+      align-items:center; 
+      justify-content:space-between; 
+      padding:10px 16px; 
+      border-radius:12px; 
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); 
+      backdrop-filter: blur(6px); 
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45); 
+      z-index:6;
+    }
+    .brand { 
+      display:flex; 
+      gap:10px; 
+      align-items:center;
+    }
+
+    /* Navbar Logo Integration */
+  .nav-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background-color: rgba(0, 243, 106, 0.1);
+    box-shadow: 0 0 12px rgba(0, 243, 106, 0.3);
+    object-fit: contain;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+    .nav-logo:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(0, 243, 106, 0.5);
+    }
+
+    .brand-text {
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #e8fff0;
+    }
+
+    .brand-role {
+      font-size: 0.8rem;
+      color: var(--neon);
+      font-weight: 500;
+    }
+
+    .logo { 
+      width:46px; 
+      height:46px; 
+      border-radius:8px;
+      display:grid;
+      place-items:center; 
+      font-weight:800; 
+      background:linear-gradient(180deg,#002b12,#003d16); color:var(--neon); 
+      border:2px solid rgba(0,243,106,0.08); font-family:monospace;
+    }
+    .nav-right{
+      display:flex; 
+      gap:12px; 
+      align-items:center;
+    }
+    .nav-btn{
+      background: transparent; 
+      border:1px solid rgba(255,255,255,0.06); 
+      color:var(--neon); 
+      padding:8px 12px; 
+      border-radius:10px; 
+      font-weight:600; 
+      text-decoration:none; 
+      box-shadow: 0 8px 30px rgba(0,243,106,0.08);
+    }
+    .hero-wrap{
+      position:relative; 
+      z-index:2; 
+      min-height:78vh; 
+      display:flex; 
+      align-items:center; 
+      padding:3.5rem 1rem;
+    }
+    .hero-inner{width:100%; display:flex; gap:30px; align-items:center;}
+    .hero-left{flex:1; max-width:820px; padding:16px;}
+    .prelabel{display:inline-flex; gap:10px; align-items:center; background:linear-gradient(90deg, rgba(0,243,106,0.08), rgba(0,243,106,0.02)); padding:8px 12px; border-radius:20px; font-weight:600; color:var(--neon); margin-bottom:18px;}
+    .dot{width:10px;height:10px;border-radius:50%; background:var(--neon); box-shadow:0 6px 18px rgba(0,243,106,0.16)}
+    h1.hero-title{font-size:clamp(2rem, 4.5vw, 3.2rem); line-height:1.02; margin:0 0 18px 0; font-weight:800; letter-spacing:-0.5px; color:#dfffe7; text-shadow: 0 8px 30px rgba(0,243,106,0.06);}
+    .hero-title .neon{ color:var(--neon); text-shadow: 0 6px 30px rgba(0,243,106,0.45);}
+    .typing-wrap{display:flex; align-items:center; gap:12px; margin-bottom:18px; font-weight:700; color:var(--neon); font-size:1.13rem;}
+    .typing-text{ font-family: "Poppins", monospace; color:var(--neon); border-right:2px solid rgba(0,243,106,0.9); padding-right:6px; white-space:nowrap; overflow:hidden;}
+    p.lead{ color:var(--muted); max-width:700px; font-size:1rem; margin-bottom:22px;}
+    .hero-cta{display:flex; gap:14px; align-items:center; margin-top:6px;}
+    .btn-primary-ghost{ background: linear-gradient(90deg, rgba(0,243,106,0.06), rgba(0,243,106,0.02)); color:var(--neon); border:1px solid rgba(0,243,106,0.12); padding:10px 16px; border-radius:12px; font-weight:700; text-decoration:none; }
+    .btn-outline{ color:#cfe8de; border:1px solid rgba(255,255,255,0.06); padding:10px 16px; border-radius:12px; background:transparent; text-decoration:none; }
+
+    .hero-right{flex:0 0 480px; display:flex; align-items:center; justify-content:center; padding:12px;}
+    .illus{ width:420px; height:320px; border-radius:18px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 40px 120px rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.02); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;}
+
+    .neon-orb{ 
+      position:absolute; 
+      right:-60px; 
+      top:-40px; 
+      width:240px; 
+      height:240px; 
+      border-radius:50%; 
+      background: radial-gradient(circle at 30% 30%, rgba(0,243,106,0.25), rgba(0,243,106,0.06) 30%, transparent 60%); 
+      filter: blur(20px); 
+      transform: translateZ(0); 
+    }
+
+    .planet{ 
+      position:absolute; 
+      left:18px; 
+      bottom:12px; 
+      width:72px; 
+      height:72px; 
+      border-radius:50%; 
+      background: linear-gradient(180deg,#0a1820,#07242a); border:2px solid rgba(0,243,106,0.06); 
+      box-shadow: 0 12px 26px rgba(0,0,0,0.6); 
+    }
+
+    .illus img{ 
+      max-width:86%; 
+      height:auto; 
+      display:block; 
+      transform:translateY(6px); 
+    }
+
+    /* Projects / details */
+    .section{ 
+      padding:60px 0; 
+      position:relative; 
+      z-index:3;
+     }
+    .card-proj{ 
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01)); 
+      border-radius:12px; 
+      padding:18px; 
+      border:1px solid rgba(255,255,255,0.02); 
+    }
+
+    /* accordions */
+    .accordion-button{ 
+      background:transparent; color:#e7fff2; 
+    }
+    .accordion-body{ 
+      color:var(--muted); background:transparent; 
+    }
+
+    @media (max-width:820px){
+      .hero-inner{ 
+        flex-direction:column-reverse; align-items:center; text-align:center; 
+      }
+      .hero-left{ 
+        max-width:none; padding:8px 
+      }
+      .hero-right{ 
+        width:100%; padding:0; display:flex; justify-content:center 
+      }
+      .illus{ 
+        width:86%; height:300px 
+      }
+      .nav-glass{ 
+        top:12px; right:12px; left:12px; 
+      }
+    }
+
+    /* Footer Styling */
+  .footer-section {
+    background: linear-gradient(180deg, rgba(0, 243, 106, 0.05), rgba(0, 243, 106, 0.02));
+    color: var(--muted);
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .social-link {
+    font-size: 1.4rem;
+    color: var(--muted);
+    transition: color 0.3s, transform 0.3s, text-shadow 0.3s;
+  }
+
+  .social-link:hover {
+    color: var(--neon);
+    transform: translateY(-3px) scale(1.1);
+    text-shadow: 0 0 10px rgba(0, 243, 106, 0.6);
+  }
+
+  .copyright-text {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .neon-text {
+    color: var(--neon);
+    font-weight: 600;
+  }
+
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="nav-glass mx-auto" role="navigation" aria-label="main navigation">
+    <div class="brand">
+      <!-- Logo -->
+      <a href="#hero" class="navbar-brand d-flex align-items-center text-decoration-none">
+        <img src="/my-webiste/images/logo.png" alt="Ramanathan Logo" class="nav-logo me-2">
+        <div class="brand-text">
+          <div class="brand-name">Ramanathan M</div>
+          <div class="brand-role">Developer</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <a class="nav-btn" href="#projects">Projects</a>
+      <a class="nav-btn" href="#experience">Experience</a>
+      <a class="nav-btn" href="https://www.github.com/Ramumali" target="_blank">GitHub</a>
+      <a class="nav-btn" href="https://drive.google.com/file/d/10P2Wz-2_MqenNHTPJ5JIKexJsmZ_glFP/view?usp=drive_link" target="_blank">Resume</a>
+      <button class="btn btn-sm btn-outline-light d-md-none" onclick="window.scrollTo(0,document.body.scrollHeight)" title="Menu">☰</button>
+    </div>
+  </nav>
+
+
+  <!-- Hero -->
+  <header class="hero-wrap container">
+    <div class="hero-inner w-100">
+      <div class="hero-left">
+        <div class="prelabel"><span class="dot"></span> Hi There! I'm Ramanathan</div>
+
+        <h1 class="hero-title">
+          A <span class="neon">Full-Stack & Cloud Architect</span>. I Build <span class="neon">Scalabe</span>  <span class="neon">Intelligence</span> Applications
+        </h1>
+
+        <div class="typing-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:0.9">
+            <path d="M12 2v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--neon)"/>
+            <path d="M6 8v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--neon)"/>
+            <path d="M18 8v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="color:var(--neon)"/>
+          </svg>
+          <div id="typing" class="typing-text" aria-live="polite"></div>
+        </div>
+
+        <p class="lead"><b>Over 1+ years of professional experience building full-stack apps, cloud deployments, automation tooling, and ML-driven features. I focus on Full-Stack excellence, performance, and reliable engineering practices.</b></p>
+
+        <div class="hero-cta">
+          <a class="btn-primary-ghost" href="#projects">See my work</a>
+          <a class="btn-outline" href="https://drive.google.com/file/d/10P2Wz-2_MqenNHTPJ5JIKexJsmZ_glFP/view?usp=drive_link" target="_blank">Download Resume</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="illus" aria-hidden="true">
+          <div class="neon-orb"></div>
+          <div class="planet"></div>
+          <img id="dev-illu" src="/my-webiste/images/Dev_image.jpg" alt="developer illustration" onerror="this.onerror=null; this.src=https;//cdn.jsdelivr.net/gh/ramumali/static-assets/dev-illustration.png">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Experience section -->
+  <section id="experience" class="section container">
+    <h2 style="color:#e8fff0; font-weight:800; margin-bottom:18px">Experience</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card-proj mb-3">
+          <h4 style="color:var(--neon); margin-bottom:6px">Honeywell — Software Engineer (Nov 2024 – Present)</h4>
+          <p style="color:var(--muted)"><strong>Location:</strong> Madurai, Tamil Nadu</p>
+
+          <h6 style="color:#dfffe7">Role overview</h6>
+          <p style="color:var(--muted)">
+            Work on C++ development and cloud automation for aviation systems (A320/A350). Build automation tooling in Python, design cloud deployments, and improve CI/CD pipelines to accelerate releases and increase reliability.
+          </p>
+
+          <h6 style="color:#dfffe7">Key contributions & responsibilities</h6>
+          <ul style="color:var(--muted)">
+            <li><strong>C++ modules</strong>: Implemented and optimized performance-sensitive modules used in aircraft systems; focused on memory safety, determinism, and unit testing.</li>
+            <li><strong>Automation tooling</strong>: Built Python scripts and small services to automate repetitive tasks (validation, test orchestration), improving developer productivity by ~30%.</li>
+            <li><strong>Cloud deployments</strong>: Designed and deployed solutions on AWS (EC2, S3, Lambda) and Azure (Functions/Storage) for scalable data processing and CI jobs.</li>
+            <li><strong>CI/CD</strong>: Implemented pipelines (Jenkins, GitHub Actions) to automate build/test/deploy; integrated code quality checks and artifact management.</li>
+            <li><strong>Data analysis & visualization</strong>: Used Pandas & Matplotlib to analyze test/performance logs to find anomalies and trends.</li>
+            <li><strong>Agile collaboration</strong>: Participated in sprint planning, code reviews, and design discussions. Used Jira and Bitbucket for tracking.</li>
+          </ul>
+
+          <h6 style="color:#dfffe7">Impact</h6>
+          <p style="color:var(--muted)">
+            Delivered automation that reduced manual effort, decreased build/test cycle times, and improved reliability for critical validation workflows. Improved monitoring and visibility of test failures via dashboards.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card-proj mb-3">
+          <h5 style="color:#dfffe7">Technical Skills Highlight</h5>
+          <ul style="color:var(--muted)">
+            <li>C++ • Java • Python • HTML5 • CSS3 • JavaScript</li>
+            <li>AWS (EC2, S3, Lambda, IAM)</li>
+            <li>Docker • Kubernetes • Jenkins • GitHub Actions</li>
+            <li>SQL • MongoDB • Pandas • Scikit-learn • Machine Learning • Deep Learning • Natural language processing</li>
+            <li>CI/CD • Unit testing • Agile</li>
+          </ul>
+        </div>
+
+        <div class="card-proj">
+          <h5 style="color:#dfffe7">Education</h5>
+          <p style="color:var(--muted); margin-bottom:6px"><strong>Bachelor of Engineering in Electronics & Communcation</strong></p>
+          <p style="color:var(--muted); margin-bottom:6px"><strong>Alagappa Chettiar Govt. College of Engineering and Techonology(CGPA: 9.1)</strong></p>
+          <a href="https://drive.google.com/file/d/1UsQmS4aoDyA8GpN5ooIu9G06nRUdcwi9/view?usp=sharing" target="_blank" 
+          style="color: var(--muted); text-decoration: none; font-weight: 600;">Degree Certificate</a></p>
+        </div>
+
+        <div class="card-proj">
+          <h5 style="color:#dfffe7">Certifications</h5>
+          <p style="color:var(--muted); margin-bottom:0">
+            <ol>
+              <li><a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:04da9c4f-079e-47f9-9ecb-52dacd11c124?locale=en-US&x-product=AdobeHome%2F2.0&guid=ad5762a7-8195-47f2-a1c3-8fd747bf82c7&mv2=ahome" target="_blank" 
+              style="color: var(--muted); text-decoration: none; font-weight: 600;">AWS Certified Cloud Practitioner</a></p></li>
+              <li><a href="https://drive.google.com/file/d/1H5cheANTX3lU7Ysw0TNukGlCeBkzDW_R/view" target="_blank" 
+              style="color: var(--muted); text-decoration: none; font-weight: 600;">AWS Certified Developer Associate</a></p></li>
+              <li><a href="https://learn.microsoft.com/en-gb/users/ramumali-4479/credentials/certification/azure-fundamentals?tab=credentials-tab" target="_blank" 
+              style="color: var(--muted); text-decoration: none; font-weight: 600;">Microsoft Certified: Azure Fundamentals</a></p></li>
+              <li><a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:fe2e999f-0289-4e36-b91f-a39af8e8a129?locale=en-US&x-product=AdobeHome%2F2.0&guid=4428cc6e-55fe-4514-89bc-61e4127683bb&mv2=ahome" target="_blank" 
+              style="color: var(--muted); text-decoration: none; font-weight: 600;">Crio Backend Development Fellowship</a></p></li>
+              <li><a href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:c23a434f-e8e6-442f-b2dd-9ed61d30b424?locale=en-US&x-product=AdobeHome%2F2.0&guid=0713fc00-d42e-440a-b4e0-bd5bd2277add&mv2=ahome" target="_blank" 
+              style="color: var(--muted); text-decoration: none; font-weight: 600;">Gate Data Science and AI(2025)</a></p></li>
+            </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <main class="container section" id="projects">
+    <h2 style="color:#e8fff0; font-weight:800; margin-bottom:18px">Projects</h2>
+
+    <!-- Accordion of projects with details -->
+    <div class="accordion" id="projectsAccordion">
+
+      <!-- Weather Application -->
+      <div class="accordion-item mb-3 card-proj">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proj1" aria-expanded="false" aria-controls="proj1">
+            🌦️ Weather Application — Real-time weather web app
+          </button>
+        </h2>
+        <div id="proj1" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#projectsAccordion">
+          <div class="accordion-body">
+            <p><strong>Repo</strong>: <a href="https://github.com/Ramumali/Weather_application" target="_blank">github.com/Ramumali/Weather_application</a></p>
+            <p><strong>Summary</strong>: A responsive web application (HTML5/CSS/vanilla JS) that fetches real-time weather for any valid city using the OpenWeatherMap API. Deployed on AWS Elastic Beanstalk for global availability.</p>
+            <p><strong>Tech stack</strong>: HTML5, CSS3, JavaScript (fetch/async), OpenWeatherMap API, AWS Elastic Beanstalk, S3 for assets.</p>
+            <p><strong>Key responsibilities & features</strong>:</p>
+            <ul>
+              <li>Built a clean UI with progressive enhancement and mobile-first responsive layout.</li>
+              <li>Secure API key handling (server-side proxy or environment variables when deployed).</li>
+              <li>Graceful error handling for invalid city input and network issues; loading states and caching recent searches.</li>
+              <li>Unit and manual testing: verify responses for different locales and handle APIs rate limits.</li>
+            </ul>
+            <p><strong>Notes for reviewers</strong>: Look for clean separation of UI and data fetching logic, small function units, and readable async patterns. On deployment, confirm correct CORS and environment variable usage for the key.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expense Calculator -->
+      <div class="accordion-item mb-3 card-proj">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proj2" aria-expanded="false" aria-controls="proj2">
+            💰 Expense Calculator — Interactive expense tracker
+          </button>
+        </h2>
+        <div id="proj2" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#projectsAccordion">
+          <div class="accordion-body">
+            <p><strong>Repo</strong>: <a href="https://github.com/Ramumali/Expense-calculator" target="_blank">github.com/Ramumali/Expense-calculator</a></p>
+            <p><strong>Summary</strong>: A client-side expense tracking app with category tagging, persistent storage (LocalStorage/IndexedDB), and chart visualizations to show spending patterns.</p>
+            <p><strong>Tech stack</strong>: HTML/CSS/JS, Chart.js or D3 (for visuals), LocalStorage / IndexedDB.</p>
+            <p><strong>Key responsibilities & features</strong>:</p>
+            <ul>
+              <li>Real-time input validation, category filters, and monthly aggregation views.</li>
+              <li>Interactive charts (bar & pie), dynamic updates without page reloads.</li>
+              <li>Data persistence across sessions using LocalStorage; optional export/import CSV for backups.</li>
+              <li>UX considerations: accessibility, keyboard navigation, and sensible defaults for new users.</li>
+            </ul>
+            <p><strong>Notes for reviewers</strong>: Check edge cases (negative amounts, empty fields), how persistent state is serialized, and chart performance on large datasets.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie Recommendation System -->
+      <div class="accordion-item mb-3 card-proj">
+        <h2 class="accordion-header" id="headingThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proj3" aria-expanded="false" aria-controls="proj3">
+            🎬 Movie Recommendation System — Hybrid recommender (content + collaborative)
+          </button>
+        </h2>
+        <div id="proj3" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#projectsAccordion">
+          <div class="accordion-body">
+            <p><strong>Repo / Notebook</strong>: <a href="https://github.com/Ramumali/ML_Projects/blob/main/Movie_Recommendation_System.ipynb" target="_blank">ML_Projects/Movie_Recommendation_System.ipynb</a></p>
+            <p><strong>Summary</strong>: Hybrid recommendation engine combining content-based filtering (metadata, genre, tags) with collaborative filtering (user-item interactions). Built data pipelines, feature extraction, and evaluated models with RMSE/MAE.</p>
+            <p><strong>Tech stack</strong>: Python, Pandas, Scikit-learn, Surprise library, Jupyter Notebook, NumPy, Matplotlib/Seaborn.</p>
+            <p><strong>Key responsibilities & features</strong>:</p>
+            <ul>
+              <li>Data ingestion & cleaning: normalize titles, handle missing metadata, create TF-IDF features from textual metadata.</li>
+              <li>Collaborative filtering using matrix factorization (SVD) and content-based similarity scores blended in a weighted approach.</li>
+              <li>Evaluation with RMSE/MAE and cross-validation to avoid overfitting; tuning latent factors and regularization.</li>
+              <li>Built a small interactive UI (demo) to collect ratings and show top-n recommendations.</li>
+            </ul>
+            <p><strong>Notes for reviewers</strong>: Inspect preprocessing steps, how cold-starts are handled, and reproducibility (random seeds, train/test split). Look for clear metric definitions and error analysis (which movies fail, why).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Particle Physics Event Classification -->
+      <div class="accordion-item mb-3 card-proj">
+        <h2 class="accordion-header" id="headingFour">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proj4" aria-expanded="false" aria-controls="proj4">
+            ⚛️ Particle Physics Event Classification — ML for signal vs background
+          </button>
+        </h2>
+        <div id="proj4" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#projectsAccordion">
+          <div class="accordion-body">
+            <p><strong>Repo</strong>: <a href="https://github.com/Ramumali/ML_Projects" target="_blank">github.com/Ramumali/ML_Projects</a></p>
+            <p><strong>Summary</strong>: Classification pipeline for particle physics events using Random Forest, SVM, and XGBoost. Preprocessing involved PCA, feature engineering, and handling class imbalance.</p>
+            <p><strong>Tech stack</strong>: Python, Scikit-learn, XGBoost, Pandas, NumPy, Matplotlib.</p>
+            <p><strong>Key responsibilities & features</strong>:</p>
+            <ul>
+              <li>Feature engineering & selection, normalization, and PCA to reduce dimensionality where appropriate.</li>
+              <li>Trained multiple classifiers, optimized hyperparameters (grid/random search), and evaluated with ROC-AUC, precision/recall, and F1-score.</li>
+              <li>Addressed class imbalance with sampling strategies and careful metric selection.</li>
+            </ul>
+            <p><strong>Notes for reviewers</strong>: Check data leakage risks, cross-validation strategy, and whether the feature importance makes sense physically (domain alignment).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional ML Projects / ML_Projects root -->
+      <div class="accordion-item mb-3 card-proj">
+        <h2 class="accordion-header" id="headingFive">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#proj5" aria-expanded="false" aria-controls="proj5">
+            🔬 Other ML Projects & Notebooks — ML_Projects (misc)
+          </button>
+        </h2>
+        <div id="proj5" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#projectsAccordion">
+          <div class="accordion-body">
+            <p><strong>Repo</strong>: <a href="https://github.com/Ramumali/ML_Projects" target="_blank">github.com/Ramumali/ML_Projects</a></p>
+            <p><strong>Summary</strong>: Collection of notebooks covering supervised learning, preprocessing pipelines, model evaluation, and small demos (NLP/vision experiments where applicable).</p>
+            <p><strong>Tech stack</strong>: Python, Pandas, Scikit-learn, HuggingFace (where used), Matplotlib.</p>
+            <p><strong>Highlights & how to review</strong>:</p>
+            <ul>
+              <li>Look for README + dataset sample, reproducible steps, and clear results (metrics & visualizations).</li>
+              <li>Prefer notebooks with modular code (functions) and saved model artifacts for quick playback.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="footer-section">
+  <div class="container text-center py-4">
+    <div class="social-icons mb-3">
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/ramumali" target="_blank" class="social-link" title="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+      <!-- Gmail -->
+      <a href="mailto:ramumali2002@gmail.com" class="social-link" title="Gmail">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <!-- GitHub -->
+      <a href="https://github.com/Ramumali" target="_blank" class="social-link" title="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+
+    <p class="copyright-text mb-0">
+      © 2025 <span class="neon-text">Ramanathan M</span> • All Rights Reserved
+    </p>
+  </div>
+</footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Typing effect (vanilla)
+    const roles = ["Full Stack Developer", "Cloud Engineer", "Data Enthusiast", "ML Practitioner", "Tech Innovator"];
+    const typingEl = document.getElementById('typing');
+    let ri = 0, ci = 0, deleting = false;
+
+    function tick(){
+      const role = roles[ri];
+      if(!deleting){
+        typingEl.textContent = role.slice(0, ci+1);
+        ci++;
+        if(ci === role.length){
+          deleting = true;
+          setTimeout(tick, 1100);
+        } else setTimeout(tick, 80 + Math.random()*40);
+      } else {
+        typingEl.textContent = role.slice(0, ci-1);
+        ci--;
+        if(ci === 0){
+          deleting = false;
+          ri = (ri+1)%roles.length;
+          setTimeout(tick, 300);
+        } else setTimeout(tick, 40 + Math.random()*20);
+      }
+    }
+    tick();
+
+    // GSAP entrance animations
+    gsap.from(".nav-glass", { y:-20, opacity:0, duration:0.8, ease:"power3.out" });
+    gsap.from(".prelabel", { y:6, opacity:0, duration:0.9, delay:0.2 });
+    gsap.from(".hero-title", { y:20, opacity:0, duration:0.9, delay:0.35, ease:"power3.out" });
+    gsap.from(".typing-wrap", { y:10, opacity:0, duration:0.9, delay:0.6 });
+    gsap.from(".lead", { y:10, opacity:0, duration:0.9, delay:0.75 });
+    gsap.from(".hero-cta a", { y:6, opacity:0, duration:0.9, delay:0.9, stagger:0.08 });
+    gsap.from(".illus", { y:30, opacity:0, duration:1.1, delay:0.4, ease:"elastic.out(1,0.6)" });
+
+    // gentle float
+    gsap.to(".illus", { y:"+=8", duration:4, repeat:-1, yoyo:true, ease:"sine.inOut" });
+
+    // respects reduced motion
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.matches) gsap.globalTimeline.pause();
+  </script>
+</body>
+</html>
